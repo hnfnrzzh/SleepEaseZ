@@ -1,0 +1,91 @@
+<div class="w-full max-w-2xl mx-auto">
+  <h1 class="text-3xl font-bold mb-2">Tes Kualitas Tidur (PSQI)</h1>
+
+  <p class="text-gray-400 mb-8">Jawab pertanyaan berikut berdasarkan kebiasaan tidur Anda selama **satu bulan terakhir**.</p>
+
+  <form id="psqi-form" class="space-y-8">
+    <div class="p-6 bg-forest rounded-lg">
+      <p class="font-bold mb-4">1. Jam berapa biasanya Anda tidur?</p>
+      <input type="time" name="jam_tidur" class="p-2 bg-gray-700 rounded w-full" required />
+
+      <p class="font-bold mt-6 mb-4">2. Berapa lama (dalam menit) biasanya Anda butuh untuk terlelap?</p>
+      <input type="number" name="latensi_menit" min="0" class="p-2 bg-gray-700 rounded w-full" placeholder="Contoh: 20" required />
+
+      <p class="font-bold mt-6 mb-4">3. Jam berapa biasanya Anda bangun pagi?</p>
+      <input type="time" name="jam_bangun" class="p-2 bg-gray-700 rounded w-full" required />
+
+      <p class="font-bold mt-6 mb-4">4. Berapa jam durasi tidur Anda sebenarnya setiap malam?</p>
+      <input type="number" name="durasi_jam" step="0.5" min="0" class="p-2 bg-gray-700 rounded w-full" placeholder="Contoh: 6.5" required />    
+    </div>
+
+    <div class="p-6 bg-forest rounded-lg">
+      <h3 class="text-xl font-bold mb-4">Frekuensi Gangguan Tidur</h3>
+
+      <p class="text-gray-400 mb-6">Seberapa sering Anda mengalami gangguan berikut?</p>
+
+      {% set frekuensi = ['Tidak Pernah', 'Jarang (1x seminggu)', 'Cukup Sering (2x seminggu)', 'Sangat Sering (≥3x seminggu)'] %} {% set gangguan = { 'frekuensi_sulit_tidur': 'Sulit untuk bisa tidur?', 'terbangun_tengah_malam': 'Terbangun
+      di tengah malam?', 'ke_kamar_mandi': 'Bangun untuk ke kamar mandi?', 'sulit_bernafas': 'Tidak bisa bernafas dengan nyaman?', 'batuk_mendengkur': 'Batuk atau mendengkur keras?', 'kedinginan': 'Merasa kedinginan?', 'kepanasan': 'Merasa
+      kepanasan?', 'mimpi_buruk': 'Mendapat mimpi buruk?', 'merasa_sakit': 'Merasa sakit/nyeri?', 'gangguan_lain': 'Ada alasan lain?' } %} {% for name, label in gangguan.items() %}      
+      <div class="mb-4">
+        <label class="block mb-2">{{ label }}</label>
+        <select name="gangguan[{{ name }}]" class="p-2 bg-gray-700 rounded w-full">
+          {% for f in frekuensi %}
+          <option value="{{ f }}">{{ f }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="p-6 bg-forest rounded-lg">
+      <p class="font-bold mb-4">5. Bagaimana Anda menilai kualitas tidur Anda secara keseluruhan?</p>
+      <select name="kualitas_tidur" class="p-2 bg-gray-700 rounded w-full">
+        <option>Sangat Baik</option>
+        <option>Cukup Baik</option>
+        <option>Cukup Buruk</option>
+        <option>Sangat Buruk</option>
+      </select>
+
+      <p class="font-bold mt-6 mb-4">6. Seberapa sering Anda minum obat untuk membantu tidur?</p>
+
+      <select name="obat_tidur" class="p-2 bg-gray-700 rounded w-full">
+        {% for f in frekuensi %}
+        <option value="{{ f }}">{{ f }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="p-6 bg-forest rounded-lg">
+      <p class="font-bold mb-4">7. Seberapa sering Anda merasa mengantuk saat beraktivitas di siang hari?</p>
+      <select name="mengantuk_siang" class="p-2 bg-gray-700 rounded w-full">
+        {% for f in frekuensi %}
+        <option value="{{ f }}">{{ f }}</option>
+        {% endfor %}
+      </select>
+
+      <p class="font-bold mt-6 mb-4">8. Seberapa besar masalah yang Anda hadapi untuk tetap bersemangat?</p>
+      <select name="semangat_rendah" class="p-2 bg-gray-700 rounded w-full">
+        <option>Tidak ada masalah</option>
+        <option>Hanya sedikit masalah</option>
+        <option>Cukup menjadi masalah</option>
+        <option>Sangat menjadi masalah</option>
+      </select>
+    </div>
+
+    <button type="submit" class="w-full bg-sage hover:opacity-90 text-dark-forest font-bold py-3 px-6 rounded-full text-lg">Lihat Hasil</button>  
+  </form>
+</div>
+
+<div id="result-modal" class="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-black/60 z-50" style="display: none">
+  <div class="bg-forest p-8 rounded-lg shadow-lg text-center max-w-sm mx-4 transform transition-all scale-95 opacity-0">
+    <span id="result-emoji" class="text-6xl mb-4 block"></span>
+
+    <p class="text-gray-300 mb-6">Hasil Kualitas Tidur Anda:</p>
+
+    <p id="result-text" class="text-3xl font-bold text-mint mb-4"></p>
+    <div class="flex flex-col gap-3">
+      <a id="modal-view-profile-btn" href="{{ url_for('profil_page') }}" class="w-full block bg-gray-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-full text-lg"> Lihat Detail di Profil </a>
+      <button id="modal-view-recommendations-btn" class="w-full bg-sage hover:opacity-90 text-dark-forest font-bold py-3 px-6 rounded-full text-lg hidden">Lihat Rekomendasi Khusus</button>
+    </div>
+  </div>
+</div>

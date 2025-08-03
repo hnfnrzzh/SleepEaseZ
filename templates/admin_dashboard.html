@@ -1,0 +1,85 @@
+{% extends 'admin_layout.html' %} {% block admin_content %}
+
+<div class="flex justify-between items-center mb-8">
+  <div class="flex items-center gap-4">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="h-10 w-10" />
+    <h1 class="text-3xl font-bold">Admin Dashboard</h1>
+  </div>
+  <button id="logout-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">Logout</button>
+</div>
+
+<div class="bg-forest p-6 rounded-lg mb-8">
+  <h2 class="text-2xl font-bold mb-4">Tambah Audio Baru</h2>
+  <form id="add-audio-form">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input type="text" id="title" placeholder="Judul Audio" class="p-2 bg-gray-700 rounded" required />
+      <input type="text" id="creator" placeholder="Nama Pencipta (Creator)" class="p-2 bg-gray-700 rounded" required />
+      <input type="text" id="category" placeholder="Kategori (misal: Meditasi)" class="p-2 bg-gray-700 rounded" required />
+      <input type="number" id="duration" placeholder="Durasi (dalam detik)" class="p-2 bg-gray-700 rounded" required />
+      <textarea id="description" placeholder="Deskripsi Singkat Audio" rows="3" class="p-2 bg-gray-700 rounded col-span-1 md:col-span-2" required></textarea>
+      <input type="text" id="tags" placeholder="Tags (pisahkan dengan koma, cth: tenang,fokus,alam)" class="p-2 bg-gray-700 rounded col-span-1 md:col-span-2" required />
+      <input type="url" id="imageUrl" placeholder="URL Gambar" class="p-2 bg-gray-700 rounded col-span-1 md:col-span-2" required />
+      <input type="url" id="audioUrl" placeholder="URL Audio" class="p-2 bg-gray-700 rounded col-span-1 md:col-span-2" required />
+      <input type="url" id="sourceUrl" placeholder="URL Sumber (opsional)" class="p-2 bg-gray-700 rounded col-span-1 md:col-span-2" />
+    </div>
+    <button type="submit" class="mt-4 w-full bg-sage text-dark-forest font-bold py-2 rounded">Tambah Audio</button>
+  </form>
+</div>
+
+<div class="bg-forest p-6 rounded-lg">
+  <h2 class="text-2xl font-bold mb-4">Daftar Audio</h2>
+  <table class="w-full text-left">
+    <thead>
+      <tr class="border-b border-gray-600">
+        <th class="p-2">Judul</th>
+        <th class="p-2">Creator</th>
+        <th class="p-2">Kategori</th>
+        <th class="p-2">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for audio in audios %}
+      <tr class="border-b border-gray-700">
+        <td class="p-2">{{ audio.title }}</td>
+        <td class="p-2">{{ audio.creator or 'N/A' }}</td>
+        <td class="p-2">{{ audio.category }}</td>
+        <td class="p-2 flex gap-2">
+          <button class="edit-btn bg-blue-600 hover:bg-blue-500 text-xs py-1 px-2 rounded" data-id="{{ audio.id }}">Edit</button>
+          <button class="delete-btn bg-red-600 hover:bg-red-500 text-xs py-1 px-2 rounded" data-id="{{ audio.id }}">Hapus</button>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4" class="text-center p-4">Belum ada data audio.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div id="edit-modal" class="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-black/60 z-50" style="display: none">
+  <div class="bg-sage p-8 rounded-lg shadow-lg max-w-lg w-full max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-dark-forest">Edit Audio</h2>
+      <button id="close-edit-modal-btn" class="text-2xl text-dark-forest">&times;</button>
+    </div>
+    <form id="edit-audio-form">
+      <input type="hidden" id="edit-doc-id" />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" id="edit-title" placeholder="Judul Audio" class="p-2 bg-gray-600 rounded" required />
+        <input type="text" id="edit-creator" placeholder="Nama Pencipta (Creator)" class="p-2 bg-gray-600 rounded" required />
+        <input type="text" id="edit-category" placeholder="Kategori" class="p-2 bg-gray-600 rounded" required />
+        <input type="number" id="edit-duration" placeholder="Durasi (detik)" class="p-2 bg-gray-600 rounded" required />
+        <textarea id="edit-description" placeholder="Deskripsi Singkat Audio" rows="3" class="p-2 bg-gray-600 rounded col-span-1 md:col-span-2" required></textarea>
+        <input type="text" id="edit-tags" placeholder="Tags (pisahkan dengan koma)" class="p-2 bg-gray-600 rounded col-span-1 md:col-span-2" required />
+        <input type="url" id="edit-imageUrl" placeholder="URL Gambar" class="p-2 bg-gray-600 rounded col-span-1 md:col-span-2" required />
+        <input type="url" id="edit-audioUrl" placeholder="URL Audio" class="p-2 bg-gray-600 rounded col-span-1 md:col-span-2" required />
+        <input type="url" id="edit-sourceUrl" placeholder="URL Sumber (opsional)" class="p-2 bg-gray-600 rounded col-span-1 md:col-span-2" />
+      </div>
+      <button type="submit" class="mt-6 w-full bg-dark-forest text-white font-bold py-2 rounded">Simpan Perubahan</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'dashboard_layout.html' %} {% block dashboard_content %}
+<a href="{{ url_for('perpustakaan_page') }}" class="inline-flex items-center gap-2 text-mint hover:underline mb-6 font-semibold">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+  Kembali ke Perpustakaan
+</a>
+
+<h1 class="text-4xl font-bold">{{ category_name }}</h1>
+<p class="mt-2 text-gray-400 mb-10">Jelajahi semua konten dalam kategori ini.</p>
+
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+  {% for audio in audios %}
+  <a href="{{ url_for('play_page', audio_id=audio.id) }}" class="audio-card bg-gray-800/50 rounded-lg overflow-hidden group text-left w-full block">
+    <div class="relative">
+      <img src="{{ audio.imageUrl }}" alt="{{ audio.title }}" class="w-full h-32 object-cover" />
+    </div>
+    <div class="p-4">
+      <h4 class="font-bold truncate">{{ audio.title }}</h4>
+      <p class="text-sm text-gray-400">{{ audio.creator or 'N/A' }}</p>
+    </div>
+  </a>
+  {% else %}
+  <p class="col-span-full text-gray-400">Tidak ada audio dalam kategori ini.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

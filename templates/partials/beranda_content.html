@@ -1,0 +1,129 @@
+<div class="mb-10">
+  <h1 class="text-4xl font-bold">{{ greeting }}, <span id="user-greeting-name" class="text-white">Nama Anda</span></h1>
+  <p class="text-gray-400 mt-2">Siap untuk tidur yang lebih berkualitas?</p>
+</div>
+
+{% if show_psqi_banner %}
+<div class="relative bg-forest rounded-lg mb-12 overflow-hidden min-h-[160px]">
+  {# Tambahkan min-h untuk memastikan tinggi #}
+  <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('{{ url_for('static', filename='images/psqi.png') }}');"></div>
+  <div class="absolute inset-0 bg-black/50"></div>
+  <div class="relative z-10 p-6 h-full flex flex-col items-center justify-center text-center">
+    <h3 class="text-2xl md:text-3xl font-bold text-mint mb-2">Pahami Kualitas Tidur Anda</h3>
+    {# Ukuran teks lebih besar #}
+    <p class="text-lg md:text-xl text-gray-300 mb-6 max-w-xl">Dapatkan analisis mendalam dengan mengambil Tes Kualitas Tidur (PSQI).</p>
+    {# Ukuran teks lebih besar, batasan lebar #}
+
+    <a href="#" data-page="tes_psqi" class="load-content-link bg-sage hover:opacity-90 text-dark-forest font-bold py-3 px-8 rounded-full text-lg whitespace-nowrap transition-colors duration-200"> Ambil Tes </a>
+  </div>
+</div>
+{% endif %} {# BAGIAN 1: REKOMENDASI AI UNTUKMU #} {% if rekomendasi %}
+<div class="mb-12">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Rekomendasi AI Untukmu</h2>
+
+    <div class="flex items-center space-x-2">
+      {# Wrapper untuk tombol #}
+      <button class="swiper-button-prev-beranda-rekomendasi p-2 rounded-full hover:bg-gray-700">
+        <svg class="w-5 h-5 text-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+      </button>
+
+      <button class="swiper-button-next-beranda-rekomendasi p-2 rounded-full hover:bg-gray-700">
+        <svg class="w-5 h-5 text-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="swiper-container swiper-container-beranda-rekomendasi w-full">
+    {# Kontainer Swiper #}
+    <div class="swiper-wrapper">
+      {% for audio in rekomendasi %}
+      <div class="swiper-slide w-full p-2">
+        {# Item slide #}
+        <a href="{{ url_for('play_page', audio_id=audio.id) }}" class="audio-card bg-gray-800/50 rounded-lg overflow-hidden group text-left block">
+          <div class="relative"><img src="{{ audio.imageUrl }}" alt="{{ audio.title }}" class="w-full h-32 object-cover" />          </div>
+
+          <div class="p-4">
+            <h4 class="font-bold truncate">{{ audio.title }}</h4>
+
+            <p class="text-sm text-gray-400">{{ audio.creator or 'N/A' }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %} {# BAGIAN 2: POPULER DI SLEEPEASEZ #} {% if populer %}
+<div class="mb-12">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Populer di SleepEaseZ</h2>
+
+    <div class="flex items-center space-x-2">
+      <button class="swiper-button-prev-beranda-populer p-2 rounded-full hover:bg-gray-700">
+        <svg class="w-5 h-5 text-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+      </button>
+
+      <button class="swiper-button-next-beranda-populer p-2 rounded-full hover:bg-gray-700">
+        <svg class="w-5 h-5 text-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="swiper-container swiper-container-beranda-populer w-full">
+    {# Kontainer Swiper #}
+    <div class="swiper-wrapper">
+      {% for audio in populer %}
+      <div class="swiper-slide w-full p-2">
+        {# Item slide #}
+        <a href="{{ url_for('play_page', audio_id=audio.id) }}" class="audio-card bg-gray-800/50 rounded-lg overflow-hidden group text-left block">
+          <div class="relative"><img src="{{ audio.imageUrl }}" alt="{{ audio.title }}" class="w-full h-32 object-cover" />          </div>
+
+          <div class="p-4">
+            <h4 class="font-bold truncate">{{ audio.title }}</h4>
+
+            <p class="text-sm text-gray-400">{{ audio.creator or 'N/A' }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %} {# BAGIAN 3: FAVORIT ANDA #} {% if favorit %}
+<div class="mb-12">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Favorit Anda</h2>
+
+    <div class="flex items-center space-x-2">
+      <button class="swiper-button-prev-beranda-favorit p-2 rounded-full hover:bg-gray-700">
+        <svg class="w-5 h-5 text-mint" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+
+      <button class="swiper-button-next-beranda-favorit p-2 rounded-full hover:bg-gray-700">
+        <svg class="w-5 h-5 text-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="swiper-container swiper-container-beranda-favorit w-full">
+    {# Kontainer Swiper #}
+    <div class="swiper-wrapper">
+      {% for audio in favorit %}
+      <div class="swiper-slide w-full p-2">
+        {# Item slide #}
+        <a href="{{ url_for('play_page', audio_id=audio.id) }}" class="audio-card bg-gray-800/50 rounded-lg overflow-hidden group text-left block">
+          <div class="relative"><img src="{{ audio.imageUrl }}" alt="{{ audio.title }}" class="w-full h-32 object-cover" />          </div>
+
+          <div class="p-4">
+            <h4 class="font-bold truncate">{{ audio.title }}</h4>
+
+            <p class="text-sm text-gray-400">{{ audio.creator or 'N/A' }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}

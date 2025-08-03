@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+
+/* Kelas custom untuk navbar yang kita buat sebelumnya */
+#navbar.scrolled {
+  @apply bg-gray-900/80 shadow-lg backdrop-blur-sm transition-all duration-300;
+}
+
+/* Gantikan semua CSS .star-rating lama Anda dengan ini */
+
+.star-rating label {
+  color: #4a5568; /* Warna bintang default (abu-abu) */
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Saat mouse di atas bintang, warnai bintang itu dan semua di kirinya */
+.star-rating:hover label {
+  color: #fbbf24; /* Warna kuning/emas */
+}
+
+/* Saat mouse di atas bintang, bintang di kanannya kembali abu-abu */
+.star-rating label:hover ~ label {
+  color: #4a5568;
+}
+
+/* Saat radio button dipilih, warnai label bintangnya dan semua di kirinya */
+.star-rating input:checked ~ label {
+  color: #fbbf24;
+}
+
+@tailwind utilities;
+
+/* --- CSS KUSTOM UNTUK MODAL HASIL PSQI --- */
+
+/* Menambahkan transisi ke elemen yang memiliki kelas 'transform' */
+.transform {
+  transition: all 0.3s ease-out; /* Animasi untuk opacity dan scale */
+}
+
+/* Ketika kelas 'visible' ditambahkan, ubah opacity dan scale */
+.transform.visible {
+  opacity: 1; /* Konten modal akan sepenuhnya terlihat */
+  transform: scale(1); /* Konten modal kembali ke ukuran normal */
+}
+
+/* Pastikan bahwa elemen modal dimulai dalam keadaan 'tersembunyi' secara default
+   Ini sudah ada di HTML Anda melalui `opacity-0` dan `scale-95`,
+   jadi tidak perlu menambahkannya lagi di sini kecuali Anda menghapus kelas itu dari HTML.
+   Namun, penting untuk memastikan kelas Tailwind `opacity-0` dan `scale-95`
+   bekerja dengan benar jika kelas `visible` belum diterapkan. */

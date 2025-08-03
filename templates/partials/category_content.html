@@ -1,0 +1,27 @@
+<div class="flex items-center gap-4 mb-2">
+  {# Gunakan flexbox untuk mensejajarkan tombol dan judul #}
+  <button id="back-to-perpustakaan-btn" class="text-white bg-black/30 p-2 rounded-full hover:bg-black/50 transition-colors z-10" title="Kembali ke Perpustakaan">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>  
+  </button>
+  <h1 class="text-4xl font-bold">{{ category_name }}</h1>
+  {# Hapus pt-12 di sini #}
+</div>
+<p class="mt-2 text-gray-400 mb-10">Berikut adalah semua audio dalam kategori {{ category_name }}.</p>
+
+{% if audios %}
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  {% for audio in audios %}
+  <a href="{{ url_for('play_page', audio_id=audio.id) }}" class="audio-card bg-gray-800/50 rounded-lg overflow-hidden group text-left w-full block">
+    <div class="relative">
+      <img src="{{ audio.imageUrl }}" alt="{{ audio.title }}" class="w-full h-32 object-cover" />
+    </div>
+    <div class="p-4">
+      <h4 class="font-bold truncate">{{ audio.title }}</h4>
+      <p class="text-sm text-gray-400">{{ audio.creator or 'N/A' }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-gray-400">Tidak ada audio yang ditemukan dalam kategori ini.</p>
+{% endif %}

@@ -1,0 +1,79 @@
+<h1 class="text-4xl font-bold">Jurnal Tidur</h1>
+<p class="mt-2 text-gray-400 mb-10">Catat kebiasaan tidurmu untuk menemukan pola dan meningkatkan kualitas istirahatmu.</p>
+
+<form id="jurnal-form" class="w-full max-w-2xl mx-auto bg-forest p-8 rounded-lg space-y-8">
+  <div>
+    <h3 class="text-xl font-bold text-mint mb-6 border-b border-sage/30 pb-2">🌙 Catatan Malam</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="waktu-tidur" class="block mb-2 font-medium">Jam berapa kamu tidur?</label>
+        <input type="time" id="waktu-tidur" name="waktu_tidur" class="p-2 bg-sage text-dark-forest rounded w-full" />
+      </div>
+      <div>
+        <label for="waktu-bangun" class="block mb-2 font-medium">Jam berapa kamu bangun?</label>
+        <input type="time" id="waktu-bangun" name="waktu_bangun" class="p-2 bg-sage text-dark-forest rounded w-full" />
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-mint mb-6 border-b border-sage/30 pb-2">🧘‍♀️ Faktor Sebelum Tidur</h3>
+    <div class="space-y-6">
+      <div>
+        <label for="aktivitas-sebelum-tidur" class="block mb-2 font-medium">Aktivitas relaksasi terakhir?</label>
+        <select id="aktivitas-sebelum-tidur" name="aktivitas_sebelum_tidur" class="p-2 bg-sage text-dark-forest rounded w-full">
+          <option>Tidak ada</option>
+          <option>Mendengar Musik/Audio</option>
+          <option>Membaca Buku</option>
+          <option>Menonton Film</option>
+          <option>Meditasi</option>
+        </select>
+      </div>
+      <div>
+        <label class="block mb-2 font-medium">Tingkat stres hari ini?</label>
+        <div class="flex flex-wrap justify-between gap-2">
+          <label class="flex-1 text-center p-2 text-sm md:p-3 md:text-base bg-gray-600 rounded-md cursor-pointer has-[:checked]:bg-sage has-[:checked]:text-dark-forest"
+            ><input type="radio" name="tingkat_stres" value="Rendah" class="sr-only" /> Rendah</label
+          >
+          <label class="flex-1 text-center p-2 text-sm md:p-3 md:text-base bg-gray-600 rounded-md cursor-pointer has-[:checked]:bg-sage has-[:checked]:text-dark-forest"
+            ><input type="radio" name="tingkat_stres" value="Sedang" class="sr-only" /> Sedang</label
+          >
+          <label class="flex-1 text-center p-2 text-sm md:p-3 md:text-base bg-gray-600 rounded-md cursor-pointer has-[:checked]:bg-sage has-[:checked]:text-dark-forest"
+            ><input type="radio" name="tingkat_stres" value="Tinggi" class="sr-only" /> Tinggi</label
+          >
+        </div>
+      </div>
+      <div>
+        <label for="catatan-malam" class="block mb-2 font-medium">Catatan malam (opsional)</label>
+        <textarea id="catatan-malam" name="catatan_malam" rows="3" class="p-2 bg-sage text-dark-forest rounded w-full placeholder:text-dark-forest/60" placeholder="Apa yang kamu rasakan atau pikirkan..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-mint mb-6 border-b border-sage/30 pb-2">☀️ Catatan Pagi</h3>
+    <div class="space-y-6">
+      <div>
+        <label class="block mb-2 font-medium">Bagaimana kualitas tidurmu semalam?</label>
+        <div class="flex flex-row-reverse justify-center gap-2 text-3xl md:text-4xl star-rating">
+          <label title="Sangat Baik"><input type="radio" name="kualitas_tidur" value="5" class="sr-only" required />★</label>
+          <label title="Baik"><input type="radio" name="kualitas_tidur" value="4" class="sr-only" />★</label>
+          <label title="Cukup"><input type="radio" name="kualitas_tidur" value="3" class="sr-only" />★</label>
+          <label title="Buruk"><input type="radio" name="kualitas_tidur" value="2" class="sr-only" />★</label>
+          <label title="Sangat Buruk"><input type="radio" name="kualitas_tidur" value="1" class="sr-only" />★</label>
+        </div>
+      </div>
+      <div>
+        <label class="block mb-2 font-medium">Bagaimana suasana hatimu saat bangun?</label>
+        <div class="flex justify-around text-3xl md:text-4xl">
+          <label class="p-2 rounded-full cursor-pointer has-[:checked]:bg-sage/30"><input type="radio" name="suasana_hati" value="Sangat Baik" class="sr-only" /> 😊</label>
+          <label class="p-2 rounded-full cursor-pointer has-[:checked]:bg-sage/30"><input type="radio" name="suasana_hati" value="Baik" class="sr-only" /> 🙂</label>
+          <label class="p-2 rounded-full cursor-pointer has-[:checked]:bg-sage/30"><input type="radio" name="suasana_hati" value="Biasa" class="sr-only" /> 😐</label>
+          <label class="p-2 rounded-full cursor-pointer has-[:checked]:bg-sage/30"><input type="radio" name="suasana_hati" value="Lelah" class="sr-only" /> 😴</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" id="submit-jurnal-btn" class="w-full bg-sage hover:opacity-90 text-dark-forest font-bold py-3 px-6 rounded-full text-lg">Simpan Jurnal</button>
+</form>

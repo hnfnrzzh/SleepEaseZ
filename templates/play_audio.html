@@ -1,0 +1,55 @@
+{% extends 'player_layout.html' %} {% block player_content %}
+<div class="fixed top-0 left-0 w-full h-full bg-cover bg-center -z-10 blur-xl scale-110" style="background-image: url('{{ audio.imageUrl }}');"></div>
+<div class="fixed top-0 left-0 w-full h-full bg-black/60 -z-10"></div>
+
+<div class="relative min-h-screen w-full flex flex-col items-center justify-center p-4 text-center pb-32">
+  <button id="back-btn" class="fixed top-6 left-6 text-white bg-black/30 p-2 rounded-full hover:bg-black/50 transition-colors z-20" title="Kembali">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+  </button>
+
+  <div class="w-full max-w-xs md:max-w-sm relative">
+    <img src="{{ audio.imageUrl }}" alt="{{ audio.title }}" class="w-full aspect-square rounded-lg shadow-2xl" />
+    <button id="favorite-btn" data-audio-id="{{ audio_id }}" class="absolute bottom-4 right-4 p-3 rounded-full bg-black/40 backdrop-blur-sm text-white hover:text-red-500 transition-colors">
+      <svg id="favorite-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.5l1.318-1.182a4.5 4.5 0 116.364 6.364L12 20.273l-7.682-7.682a4.5 4.5 0 010-6.364z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mt-8">
+    <h1 class="text-3xl md:text-4xl font-bold text-white">{{ audio.title }}</h1>
+    <p class="text-md text-gray-300 mt-4 max-w-xl mx-auto text-center">{{ audio.description }}</p>
+    <p class="text-lg text-gray-300 mt-2">Oleh: {{ audio.creator }}</p>
+  </div>
+</div>
+
+<div class="fixed bottom-0 left-0 w-full bg-black/50 backdrop-blur-sm border-t border-white/10 p-3 z-50">
+  <div class="max-w-4xl mx-auto flex items-center gap-4">
+    <div class="relative">
+      <button id="timer-btn" class="p-2 text-white hover:text-sage transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </button>
+      <div id="timer-menu" class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-forest rounded-lg shadow-lg p-2 space-y-1 hidden">
+        <button class="timer-option block w-full text-left px-4 py-2 hover:bg-sage/20 rounded-md" data-minutes="1">1 Menit</button>
+        <button class="timer-option block w-full text-left px-4 py-2 hover:bg-sage/20 rounded-md" data-minutes="3">3 Menit</button>
+        <button class="timer-option block w-full text-left px-4 py-2 hover:bg-sage/20 rounded-md" data-minutes="5">5 Menit</button>
+        <button class="timer-option block w-full text-left px-4 py-2 hover:bg-sage/20 rounded-md" data-minutes="0">Nonaktifkan</button>
+      </div>
+    </div>
+    <audio id="audio-player" controls autoplay class="w-full">
+      <source src="{{ audio.audioUrl }}" type="audio/mpeg" />
+    </audio>
+  </div>
+</div>
+<section class="mt-12 p-4 pb-32">
+  <h2 class="text-2xl font-bold text-white mb-6">Audio Serupa Lainnya</h2>
+  <div id="recommended-audios-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    <p class="text-gray-400 text-center col-span-full">Memuat rekomendasi...</p>
+  </div>
+  <div id="no-recommendations-message" class="hidden text-gray-400 text-center mt-4">
+    <p>Tidak ada rekomendasi serupa yang ditemukan saat ini.</p>
+  </div>
+</section>
+{% endblock %}

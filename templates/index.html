@@ -1,0 +1,51 @@
+{% extends 'layout.html' %} {% block content %}
+<header class="relative h-screen w-full flex items-center justify-center overflow-hidden" style="background-image: url('{{ url_for('static', filename='images/lp.jpg') }}'); background-size: cover; background-position: center;">
+  <div class="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+
+  <div class="relative z-20 text-center text-white p-6 max-w-4xl mx-auto" data-aos="fade-in" data-aos-delay="300">
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-3 leading-tight">Tenangkan Malammu. Awali Harimu.</h1>
+    <p class="text-md sm:text-lg lg:text-xl text-gray-200 mb-8">Mulailah perjalanan Anda menuju malam yang damai dan pagi yang berenergi dengan SleepEaseZ.</p>
+    <div class="flex justify-center">
+      <button class="open-login-modal bg-sage hover:opacity-90 text-dark-forest font-bold py-3 px-8 rounded-full text-lg transition duration-300">Mulai Sekarang</button>
+    </div>
+  </div>
+</header>
+
+<section id="features" class="py-16 sm:py-20 scroll-mt-20">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-2" data-aos="fade-up">Bagaimana SleepEaseZ Membantu Anda</h2>
+    <p class="text-gray-400 mb-12 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="100">Kami menggabungkan sains dan ketenangan untuk memberikan pengalaman yang personal.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <div class="p-6" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="text-xl font-bold text-mint mb-2">Kenali Tidurmu</h3>
+        <p class="text-gray-400">Dengan analisis berbasis data, pahami kualitas tidur Anda untuk menemukan titik awal perbaikan.</p>
+      </div>
+      <div class="p-6" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="text-xl font-bold text-mint mb-2">Panduan Audio Personal</h3>
+        <p class="text-gray-400">Dapatkan rekomendasi konten suara yang dikurasi khusus untuk menenangkan pikiran Anda sebelum tidur.</p>
+      </div>
+      <div class="p-6" data-aos="fade-up" data-aos-delay="400">
+        <h3 class="text-xl font-bold text-mint mb-2">Refleksi Pagi</h3>
+        <p class="text-gray-400">Catat dan lihat korelasi antara aktivitas harian dengan kualitas tidur Anda melalui jurnal yang simpel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-forest py-16 sm:py-20">
+  <div class="container mx-auto px-6 text-center" data-aos="zoom-in">
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Siap untuk Malam yang Lebih Baik?</h2>
+    <p class="text-gray-300 mb-8 text-lg">Bergabunglah dengan ribuan orang yang telah mengubah malam mereka.</p>
+    <button class="open-login-modal bg-sage hover:opacity-90 text-dark-forest font-bold py-3 px-8 sm:py-4 sm:px-10 rounded-full text-lg sm:text-xl transition duration-300">Mulai Sekarang</button>
+  </div>
+</section>
+<section id="about" class="py-16 sm:py-20 bg-forest scroll-mt-20">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Dibangun Atas Fondasi Sains</h2>
+    <p class="text-gray-300 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+      SleepEaseZ dirancang bukan sebagai kumpulan alat biasa, melainkan platform sinergis yang memberdayakan Anda. Kami menggabungkan dua pilar utama: **Diagnosis** (untuk membangun kesadaran diri melalui analisis berbasis SVM) dan
+      **Intervensi** (untuk memberikan solusi proaktif melalui rekomendasi konten personal). Tujuan kami adalah mengubah Anda dari sekadar mengetahui masalah, menjadi mampu mengambil tindakan untuk memperbaikinya.
+    </p>
+  </div>
+</section>
+{% endblock %}

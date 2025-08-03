@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Datang - SleepEaseZ</title>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+  </head>
+  <body class="bg-dark-forest text-white font-sans flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-lg">
+      <div class="w-full bg-forest rounded-full h-2 mb-8">
+        <div id="progress-bar" class="bg-sage h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+
+      <div id="quiz-container">
+        <div class="quiz-step" data-step="1">
+          <h1 class="text-3xl font-bold mb-6">Selamat datang! Siapa nama Anda?</h1>
+          <div class="space-y-4">
+            <input type="text" id="display-name" class="w-full p-3 bg-forest rounded-md border border-gray-600 focus:border-sage focus:outline-none" placeholder="Masukkan nama panggilan Anda" required />
+            <button id="save-name-btn" class="w-full p-4 bg-sage hover:opacity-90 text-dark-forest rounded-lg text-lg font-bold">Lanjutkan</button>
+          </div>
+        </div>
+
+        <div class="quiz-step hidden" data-step="2">
+          <h1 class="text-3xl font-bold mb-6">Apa tujuan utama Anda?</h1>
+          <div class="space-y-4">
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Tidur Lebih Cepat">🌙 Tidur Lebih Cepat</button>
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Tidur Lebih Lelap">⭐ Tidur Lebih Lelap</button>
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Bangun Lebih Segar">☀️ Bangun Lebih Segar</button>
+          </div>
+        </div>
+
+        <div class="quiz-step hidden" data-step="3">
+          <h1 class="text-3xl font-bold mb-6">Apa tantangan terbesar Anda?</h1>
+          <div class="space-y-4">
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Sulit untuk mulai tidur">Butuh waktu lama untuk terlelap</button>
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Sering terbangun">Tiba-tiba terbangun di malam hari</button>
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Tetap lelah">Tidur cukup lama, tapi bangun tetap lelah</button>
+          </div>
+        </div>
+
+        <div class="quiz-step hidden" data-step="4">
+          <h1 class="text-3xl font-bold mb-6">Saat bangun, bagaimana perasaan Anda?</h1>
+          <div class="space-y-4">
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Sangat Segar">Sangat Segar</button>
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Cukup Segar">Cukup Segar</button>
+            <button class="answer-btn w-full text-left p-4 bg-forest hover:bg-sage/20 rounded-lg text-lg" data-value="Masih Lelah">Masih Lelah</button>
+          </div>
+        </div>
+
+        <div class="quiz-step hidden text-center" data-step="5">
+          <h1 class="text-3xl font-bold mb-6">Terima kasih!</h1>
+          <p class="mb-8">Kami sedang menyiapkan rekomendasi awal untuk Anda...</p>
+          <a href="{{ url_for('dashboard') }}" class="bg-sage hover:opacity-90 text-dark-forest font-bold py-3 px-8 rounded-full text-lg"> Lanjutkan ke Dashboard </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/onboarding.js') }}"></script>
+  </body>
+</html>

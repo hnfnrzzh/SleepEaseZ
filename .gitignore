@@ -1,0 +1,6 @@
+node_modules/
+firebase-key.json
+__pycache__/
+*.pyc
+.env
+*.log

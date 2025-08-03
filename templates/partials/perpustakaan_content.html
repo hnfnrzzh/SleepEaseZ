@@ -1,0 +1,53 @@
+<h1 class="text-4xl font-bold">Perpustakaan</h1>
+<p class="mt-2 text-gray-400 mb-10">Semua koleksi audio untuk menemanimu.</p>
+
+{% if categorized_audios %} {# Loop melalui setiap kategori audio yang diterima dari backend (dari get_perpustakaan_data) #} {% for category, audios_list in categorized_audios.items() %} {% if audios_list %} {# Pastikan kategori ini
+memiliki audio #}
+<section class="mb-12">
+  {# Section untuk setiap kategori, beri margin bawah #}
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">{{ category }}</h2>
+    <div class="flex items-center gap-4">
+      {# Link "Lihat Semua" untuk navigasi SPA ke halaman kategori #}
+      <a href="#" data-page="category/{{ category }}" class="load-content-link text-sm font-semibold text-mint hover:underline"> Lihat Semua </a>
+
+      {# Tombol Navigasi Swiper untuk kategori ini #} {# Kelas swiper-button-prev-{{ loop.index }} dan swiper-button-next-{{ loop.index }} akan dicocokkan dengan JS di main.js menggunakan swiperId = index + 1 #}
+      <div class="flex gap-2">
+        <button class="swiper-button-prev-{{ loop.index }} p-1 rounded-full bg-forest hover:bg-sage/20 disabled:opacity-30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button class="swiper-button-next-{{ loop.index }} p-1 rounded-full bg-forest hover:bg-sage/20 disabled:opacity-30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {# Kontainer utama Swiper untuk kategori ini #}
+  <div class="swiper-container overflow-hidden w-full">
+    <div class="swiper-wrapper">
+      {# Loop melalui setiap audio dalam kategori ini untuk membuat slide #} {% for audio in audios_list %} {# w-full pada swiper-slide untuk kontrol lebar slide oleh Swiper.js, p-2 untuk padding antar slide #}
+      <div class="swiper-slide w-full p-2">
+        {# Kelas kartu audio DISAMAKAN dengan yang ada di Beranda #}
+        <a href="{{ url_for('play_page', audio_id=audio.id) }}" class="audio-card bg-gray-800/50 rounded-lg overflow-hidden group text-left block">
+          <div class="relative">
+            {# Tinggi gambar disamakan dengan h-32 #}
+            <img src="{{ audio.imageUrl }}" alt="{{ audio.title }}" class="w-full h-32 object-cover" />
+          </div>
+          {# Padding area teks disamakan dengan p-4 #}
+          <div class="p-4">
+            <h4 class="font-bold truncate">{{ audio.title }}</h4>
+            <p class="text-sm text-gray-400">{{ audio.creator or 'N/A' }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {# Optional: Jika ingin indikator halaman (dots) #} {#
+    <div class="swiper-pagination"></div>
+    #}
+  </div>
+</section>
+{% endif %} {# End if audios_list #} {% endfor %} {% else %} {# Pesan jika tidak ada kategori audio yang ditemukan #}
+<p class="text-gray-400 text-center mt-8">Tidak ada kategori audio yang ditemukan saat ini.</p>
+{% endif %}
